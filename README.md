@@ -12,3 +12,7 @@ answer, Approve or Refuse. Nothing else happens here, and no account data is sto
 - The page declares a strict content policy, refuses to be shown inside another page, and removes its sign-in from the browser once a decision is made.
 
 To run the tests: `node --test test/consent-logic.test.js` (Node 20 or later).
+
+## Connections page
+
+`connections/` lets the owner of a Lares account sign in (email link, no account is created), see which assistants are connected and remove any of them. It uses Supabase's own `auth.oauth.listGrants()` and `revokeGrant({ clientId })`, which withdraw the permission, delete that app's sessions and invalidate its refresh tokens. Test with `node --test test/consent-logic.test.js test/connections-logic.test.js`.
