@@ -42,7 +42,28 @@
     return params.has('error') || params.has('error_code');
   }
 
-  const api = { validAuthorizationId, matchKnownApp, safeReturn, linkProblem };
+  /**
+   * What the page tells the person an assistant can do (D137, Dan, 14 December 2026: "Fix it now"). The page said three things and
+   * "no way to add, change or delete anything"; the connector now answers seven questions and can suggest a change. The seven are the
+   * Lares connector's own read tools, by the names the Lares app gives them (lib/assistant-surface.ts in the app's repository), and
+   * each is one call to the Lares database with the person's own sign-in: none sends anything to an outside service.
+   */
+  const CONSENT_WORDS = {
+    asks: 'Through this connection it can ask Lares for:',
+    lookups: [
+      { tool: 'whats_due', line: 'what is due soon, and what is overdue' },
+      { tool: 'look_up_thing', line: 'one of your things, with its jobs and recent history' },
+      { tool: 'what_i_have', line: 'what you have: memberships, subscriptions and cover' },
+      { tool: 'my_lists', line: 'your lists' },
+      { tool: 'my_plans', line: 'your events and routines' },
+      { tool: 'my_suggestions', line: 'what became of its own suggestions' },
+      { tool: 'check_money', line: 'your money records, only if you have switched that on in Lares' },
+    ],
+    names: 'It is shown the names you have given your things (a home’s address, for example), and the dates and costs held for them.',
+    suggests: 'It can also suggest a change. A suggestion waits in Lares, and nothing is added, changed or deleted until you accept it there.',
+  };
+
+  const api = { validAuthorizationId, matchKnownApp, safeReturn, linkProblem, CONSENT_WORDS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LaresConsentLogic = api;
 })(typeof window !== 'undefined' ? window : globalThis);
