@@ -11,7 +11,9 @@ answer, Approve or Refuse. Nothing else happens here, and no account data is sto
 - `vendor/supabase.js` is the Supabase browser library, copied unchanged (see `vendor/README.md`), so the page loads no script from anywhere else.
 - The page declares a strict content policy, refuses to be shown inside another page, and removes its sign-in from the browser once a decision is made.
 
-To run the tests: `node --test test/consent-logic.test.js` (Node 20 or later).
+To run the tests: `node --test test/*.test.js` (Node 20 or later).
+
+End-to-end encryption (Lares row 0p, branch `wip/e2e-connect` only): `config.js` has `e2e: false`. While false the approval page reads exactly as before (`test/consent-words.test.js`). The words for locked accounts are in `consentWords` in `oauth/consent/consent-logic.js`. Set it true only when the Lares app ships with its switch on.
 
 ## Connections page
 

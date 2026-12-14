@@ -5,6 +5,9 @@ window.LARES_CONNECT = {
   publishableKey: 'sb_publishable_njlzsa_UQzvLueNDkhE7tQ_kccNAFhn',
   // Only these apps can be approved here. An approval is matched on the exact address the app asks to be sent back to.
   // Anything else is shown to the person and refused. Add an assistant here only after testing it.
+  // End-to-end encryption (Lares row 0p): stays false until the encrypted build is released. While false, the approval page reads
+  // exactly as before. Never set it true on main before the Lares app's switch E2E_ON is on in a released build.
+  e2e: false,
   knownApps: [
     { name: 'Claude', redirectUris: ['https://claude.ai/api/mcp/auth_callback', 'https://claude.com/api/mcp/auth_callback'] },
     // Test only, on the test database (Dan, 10 December 20:32). This address is the one Gemini gave Dan's own connector; others would
