@@ -73,7 +73,7 @@
       notes: [
         'To let it read these, your phone keeps a readable copy of the areas you choose on the Lares server. People who run Lares could read that copy too. Your income, saved answers, notes and photos are never copied.',
         'It can suggest a change, such as adding a job or a list line. Nothing changes until you accept it in the Lares app.',
-        'Turn it off in the Lares app at any time and the readable copy is deleted.',
+        'Turn it off in the Lares app at any time and it can read nothing more. The readable copy is then deleted, or, while your account is still being moved, as soon as the move is finished.',
       ],
     };
   }
