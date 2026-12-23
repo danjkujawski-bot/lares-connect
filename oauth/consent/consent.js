@@ -64,7 +64,10 @@
       const back = `${location.origin}${location.pathname}?authorization_id=${encodeURIComponent(authorizationId)}`;
       const { error } = await client.auth.signInWithOtp({ email: email.value.trim(), options: { emailRedirectTo: back, shouldCreateUser: false } });
       if (error) {
-        status.textContent = 'That did not work. Check the address, or wait a few minutes and try again.';
+        status.textContent =
+          error.name === 'AuthRetryableFetchError' || error.status === 0
+            ? 'That did not work. Check your internet connection and try again.'
+            : 'That did not work. Check the address, or wait a few minutes and try again.';
         send.disabled = false;
         return;
       }
@@ -82,7 +85,9 @@
   }
 
   async function decide(kind, details, app) {
-    const call = kind === 'approve' ? client.auth.oauth.approveAuthorization(authorizationId) : client.auth.oauth.denyAuthorization(authorizationId);
+    // Without this the library sends the browser to the server's address itself, before the check below has looked at it.
+    const stay = { skipBrowserRedirect: true };
+    const call = kind === 'approve' ? client.auth.oauth.approveAuthorization(authorizationId, stay) : client.auth.oauth.denyAuthorization(authorizationId, stay);
     const { data, error } = await call;
     forgetSession();
     if (error || !data) {

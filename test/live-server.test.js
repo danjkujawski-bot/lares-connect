@@ -52,10 +52,10 @@ test('the live settings hold a publishable key, never a secret or old-style one,
   assert.deepEqual(config.knownApps, [{ name: 'Claude', redirectUris: ['https://claude.ai/api/mcp/auth_callback', 'https://claude.com/api/mcp/auth_callback'] }]);
 });
 
-test('the test pages and the scripts they share are byte for byte as published at e04f86a', () => {
+test('the test pages and the scripts they share are byte for byte as published at e04f86a, but for consent.js as put right on 23 December 2026', () => {
   const published = {
     'index.html': '8e9c1be4048dd93c41d96fbfc69f31bd682228fdfe338ad7ea0cb81776cebc82', 'config.js': '1573f6806a68cf407b411a387504c11461118fa3cca09d9b6dd47b09d934f147', 'style.css': '7a3fb9f3c6694d72311b933126cb25371bc4e26daf7c9d202822bbc99ab3e2c3',
-    'oauth/consent/index.html': 'cfabd9bc7cf275aeb21c6d7ba2fba4db38d2bf23a3cebcf85a74bdea05374d7f', 'oauth/consent/consent.js': '1fe9917acad8268bb57c125fade8389dc8b3085c978d13db6f81e044c3aa04f5', 'oauth/consent/consent-logic.js': '3c8a4e24a9533c8e9549fed5fe4e884cdb4a7d219200a5465ac4208576df2042',
+    'oauth/consent/index.html': 'cfabd9bc7cf275aeb21c6d7ba2fba4db38d2bf23a3cebcf85a74bdea05374d7f', 'oauth/consent/consent.js': '58acde86ee2e57f3ac87ea98e039f9881bed2ce25c59870f2ef144b61aba9593', 'oauth/consent/consent-logic.js': '3c8a4e24a9533c8e9549fed5fe4e884cdb4a7d219200a5465ac4208576df2042',
     'connections/index.html': 'b5ae89301c78ac19e23297f66bc8aa375a4407161d3041b88fd34d03c313d13d', 'connections/connections.js': '063af53a0ddb1ef3a2bb9b4101cb50b18d2a9cf24c876b66335051add76609fa', 'connections/connections-logic.js': 'db8c6481dc76604a41e5dcdfe32a9a2fc840f70274f504fcfa7a80d55ef5168f', 'vendor/supabase.js': '8816af04d9915dbba1882d6f84f0b402dc40268063a63d9c66d24f52f371c263',
   };
   for (const [file, sum] of Object.entries(published)) assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, file))).digest('hex'), sum, file);
@@ -77,8 +77,10 @@ test('the live words replace the shared ones, in the shape the shared page draws
 
 test('the live words say what a locked account gives, and claim nothing more', () => {
   const { LIVE_WORDS: w } = require('../live/oauth/consent/live-words.js');
-  assert.match(w.asks, /tap Allow/);
-  assert.match(w.asks, /it gets nothing/);
+  assert.match(w.asks, /Tap Allow only if you started this yourself/);
+  assert.match(w.asks, /it can see the email you sign in with, but none of your Lares things/);
+  assert.match(w.asks, /within ten minutes/);
+  assert.match(w.asks, /the code there matches/);
   assert.match(w.names, /readable copy/);
   assert.match(w.names, /People who run Lares could read that copy too/);
   assert.match(w.names, /Health and care reminders are left out unless you say yes/);
