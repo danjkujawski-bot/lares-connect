@@ -16,3 +16,7 @@ To run the tests: `node --test test/consent-logic.test.js` (Node 20 or later).
 ## Connections page
 
 `connections/` lets the owner of a Lares account sign in (email link, no account is created), see which assistants are connected and remove any of them. It uses Supabase's own `auth.oauth.listGrants()` and `revokeGrant({ clientId })`, which withdraw the permission, delete that app's sessions and invalidate its refresh tokens. Test with `node --test test/consent-logic.test.js test/connections-logic.test.js`.
+
+## The live server's pages
+
+`live/` holds the same two pages for the live server: `live/oauth/consent/` and `live/connections/`. They use the scripts above unchanged, with their own `live/config.js` (Claude only), their own content policy, their own words (`live/oauth/consent/live-words.js`) and their own place for the sign-in (`live/session.js`). The pages above stay the test server's. `test/live-server.test.js` fails if either set names the other's project. Run every test with `node --test test/*.test.js`.
