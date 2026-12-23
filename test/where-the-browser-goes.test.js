@@ -59,6 +59,7 @@ for (const side of ['live', 'test']) {
     const p = await page(side, { client: CLAUDE, returns: `${EVIL}?code=c` });
     await p.press('Approve');
     assert.deepEqual(p.went, []);
+    assert.ok(p.asked.some((u) => u.endsWith('/consent')));
   });
   test(`${side}: Claude still gets its answer, once, for Approve and for Refuse`, async () => {
     for (const [label, answer] of [['Approve', 'code=c'], ['Refuse', 'error=access_denied']]) {
