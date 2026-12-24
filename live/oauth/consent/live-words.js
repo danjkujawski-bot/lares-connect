@@ -8,7 +8,7 @@
 
   const LIVE_WORDS = {
     asks:
-      'It can read only what you have chosen in the Lares app, under More, Your assistant. After you approve here, open Lares on your phone within ten minutes. Tap Allow only if you started this yourself and the code there matches the one your assistant shows you. Until then it can see the email you sign in with, but none of your Lares things. After that, and once you have turned the assistant on there, it can ask for:',
+      'It can read only what you have chosen in the Lares app, under More, Your assistant. After you approve here, open Lares on your phone within ten minutes. Only if you started this yourself, type the four-digit code your assistant shows you there, then tap Allow. Until then it can see the email you sign in with, but none of your Lares things. After that, and once you have turned the assistant on there, it can ask for:',
     lookups: [
       { tool: 'whats_due', line: 'what is due soon, and what is overdue' },
       { tool: 'look_up_thing', line: 'one of your things, with its jobs and history' },
