@@ -77,11 +77,11 @@ test('the live words replace the shared ones, in the shape the shared page draws
 
 test('the live words say what a locked account gives, and claim nothing more', () => {
   const { LIVE_WORDS: w } = require('../live/oauth/consent/live-words.js');
-  assert.match(w.asks, /Tap Allow only if you started this yourself/);
+  assert.match(w.asks, /Only if you started this yourself, type the four-digit code/);
   assert.match(w.asks, /it can see the email you sign in with, but none of your Lares things/);
   assert.match(w.asks, /within ten minutes/);
   assert.match(w.asks, /once you have turned the assistant on there/);
-  assert.match(w.asks, /the code there matches/);
+  assert.doesNotMatch(w.asks, /the code there matches/);
   assert.match(w.names, /readable copy/);
   assert.match(w.names, /People who run Lares could read that copy too/);
   assert.match(w.names, /Health and care reminders are left out unless you say yes/);
